@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import auth from '../middlewares/auth';
+import { createCompany, getCompanyWithJobs, updateCompany, softDeleteCompany, searchCompany } from '../controllers/company.controller';
+const router = Router();
+router.post('/', auth, createCompany);
+router.get('/search', searchCompany);
+router.get('/:id', getCompanyWithJobs);
+router.put('/:id', auth, updateCompany);
+router.delete('/:id', auth, softDeleteCompany);
+export default router;

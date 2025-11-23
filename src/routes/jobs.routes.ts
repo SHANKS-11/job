@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import auth from '../middlewares/auth';
+import { createJob, updateJob, deleteJob, getJobs, getJob, applyJob, getApplicationsForJob, decideApplication } from '../controllers/job.controller';
+const router = Router();
+router.post('/', auth, createJob);
+router.put('/:id', auth, updateJob);
+router.delete('/:id', auth, deleteJob);
+router.get('/', getJobs);
+router.get('/:id', getJob);
+router.post('/:id/apply', auth, applyJob);
+router.get('/:id/applications', auth, getApplicationsForJob);
+router.put('/applications/:id/decide', auth, decideApplication);
+export default router;
